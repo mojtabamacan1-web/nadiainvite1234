@@ -8,15 +8,21 @@ import "./invitation.css";
 
 const STAGE_W = 720;
 const STAGE_H = 1280;
-const DEFAULT_DURATION = 56.05;
-const FADE_TO_BLACK_AT = 55.2;
-const REPLAY_AT = 56.4;
+// The show runs a little past the song (which ends at ~56 s) so the event
+// details stay long enough to read and scan the QR.
+const SHOW_END = 70;
+const FADE_TO_BLACK_AT = 69;
+const REPLAY_AT = 70.3;
 
+// Lines appear exactly when they are sung in the track (vocal onsets measured
+// from the audio: 8.5, 17.3, 23.75, 32.95, 41.8, 51.85 s).
 const POEM = [
   "عمری به هر کوی و گذر گشتم که پیدایت کنم",
   "اکنون که پیدا کرده‌ام بنشین تماشایت کنم",
   "بنشین که با من هر نظر با چشم دل با چشم سر",
   "هر لحظه خود را مست‌تر از روی زیبایت کنم",
+  "ای چشم تو شیشه عمر من",
+  "آغوش تو غربتم روتم",
 ];
 
 type FadeStep = { at: number; dur: number; dy: number };
@@ -25,20 +31,22 @@ const FADE_STEPS = {
   basmala: { at: 3.9, dur: 1.0, dy: 10 },
   surnames: { at: 5.6, dur: 0.9, dy: 8 },
   hearts: { at: 7.0, dur: 0.7, dy: 8 },
-  poem0: { at: 8.4, dur: 1.1, dy: 16 },
-  poem1: { at: 11.8, dur: 1.1, dy: 16 },
-  poem2: { at: 15.4, dur: 1.1, dy: 16 },
-  poem3: { at: 19.0, dur: 1.1, dy: 16 },
-  attr: { at: 22.6, dur: 1.0, dy: 10 },
-  closing: { at: 25.4, dur: 1.1, dy: 12 },
-  dTitle: { at: 31.8, dur: 1.0, dy: 10 },
-  dDate: { at: 33.0, dur: 1.0, dy: 12 },
-  dTime: { at: 34.0, dur: 1.0, dy: 10 },
-  dVenue: { at: 35.2, dur: 1.1, dy: 12 },
-  dAddr: { at: 36.2, dur: 1.0, dy: 8 },
-  qr: { at: 39.4, dur: 1.0, dy: 10 },
-  dHint: { at: 41.4, dur: 0.9, dy: 8 },
-  dNote: { at: 43.6, dur: 1.0, dy: 8 },
+  poem0: { at: 8.5, dur: 0.9, dy: 14 },
+  poem1: { at: 17.3, dur: 0.9, dy: 14 },
+  poem2: { at: 23.75, dur: 0.9, dy: 14 },
+  poem3: { at: 32.95, dur: 0.9, dy: 14 },
+  poem4: { at: 41.8, dur: 0.9, dy: 14 },
+  poem5: { at: 51.85, dur: 0.9, dy: 14 },
+  attr: { at: 53.6, dur: 0.9, dy: 10 },
+  closing: { at: 56.2, dur: 1.0, dy: 12 },
+  dTitle: { at: 58.5, dur: 0.9, dy: 10 },
+  dDate: { at: 59.4, dur: 0.9, dy: 12 },
+  dTime: { at: 60.0, dur: 0.9, dy: 10 },
+  dVenue: { at: 60.6, dur: 0.9, dy: 12 },
+  dAddr: { at: 61.2, dur: 0.9, dy: 8 },
+  qr: { at: 62.2, dur: 0.9, dy: 10 },
+  dHint: { at: 63.0, dur: 0.8, dy: 8 },
+  dNote: { at: 63.8, dur: 0.9, dy: 8 },
 } satisfies Record<string, FadeStep>;
 
 type FadeStepId = keyof typeof FADE_STEPS;
@@ -74,7 +82,6 @@ export default function Invitation() {
   const [gateReady, setGateReady] = useState(false);
   const [muted, setMuted] = useState(false);
 
-  const durationRef = useRef(DEFAULT_DURATION);
   const clock = useRef({ offset: 0, wall: 0, running: false });
   const modeRef = useRef<Mode>("gate");
   const mutedRef = useRef(false);
@@ -90,7 +97,6 @@ export default function Invitation() {
   const render = useCallback(() => {
     const e = els.current;
     const t = modeRef.current === "gate" ? 0 : now();
-    const D = durationRef.current;
 
     // background photo: gentle push-in, then blur + cream veil
     const intro = ease(t / 3.2);
@@ -104,9 +110,9 @@ export default function Invitation() {
 
     // title section in/out
     const titleIn = clamp01((t - 3.6) / 0.4);
-    const titleOut = 1 - clamp01((t - 31.5) / 0.9);
+    const titleOut = 1 - clamp01((t - 57.4) / 0.8);
     if (e.title) e.title.style.opacity = (titleIn * titleOut).toFixed(4);
-    if (e.details) e.details.style.opacity = clamp01((t - 31.9) / 0.8).toFixed(4);
+    if (e.details) e.details.style.opacity = clamp01((t - 58.0) / 0.8).toFixed(4);
 
     // names: wipe reveal from right to left
     const np = ease((t - 4.6) / 2.0);
@@ -117,7 +123,7 @@ export default function Invitation() {
     }
 
     // poem block drifts down slightly as lines are added
-    if (e.poemWrap) e.poemWrap.style.transform = `translateY(${(30 * clamp01((t - 15.4) / 4.6)).toFixed(2)}px)`;
+    if (e.poemWrap) e.poemWrap.style.transform = `translateY(${(10 * clamp01((t - 23.75) / 6)).toFixed(2)}px)`;
 
     // fades
     (Object.keys(FADE_STEPS) as FadeStepId[]).forEach(id => {
@@ -136,7 +142,7 @@ export default function Invitation() {
     if (e.vline2) e.vline2.style.transform = `scaleY(${ease((t - 34.6) / 0.8).toFixed(4)})`;
 
     // end fade + gate fade-out + sound button
-    if (e.end) e.end.style.opacity = clamp01((t - FADE_TO_BLACK_AT) / (D - FADE_TO_BLACK_AT)).toFixed(4);
+    if (e.end) e.end.style.opacity = clamp01((t - FADE_TO_BLACK_AT) / (SHOW_END - FADE_TO_BLACK_AT)).toFixed(4);
     if (e.gate && modeRef.current !== "gate") {
       const g = 1 - clamp01(t / 0.7);
       e.gate.style.opacity = g.toFixed(4);
@@ -245,7 +251,7 @@ export default function Invitation() {
       const param = Number(new URLSearchParams(window.location.search).get("t"));
       if (Number.isFinite(param) && param > 0) {
         silentRef.current = true;
-        clock.current = { offset: param, wall: performance.now(), running: param < durationRef.current };
+        clock.current = { offset: param, wall: performance.now(), running: param < SHOW_END };
         modeRef.current = param >= REPLAY_AT ? "ended" : "playing";
         setMode(modeRef.current);
         if (clock.current.running) rafRef.current = requestAnimationFrame(loop);
@@ -362,10 +368,6 @@ export default function Invitation() {
           src={musicUrl}
           preload="auto"
           playsInline
-          onLoadedMetadata={ev => {
-            const d = ev.currentTarget.duration;
-            if (Number.isFinite(d) && d > 1) durationRef.current = d;
-          }}
         />
       </div>
     </div>
