@@ -13,8 +13,8 @@ const SHOW_END = 70;
 const FADE_TO_BLACK_AT = 69;
 const REPLAY_AT = 70.3;
 const DETAILS_AT = 32;
-const MUSIC_FADE_AT = 22.4;
-const MUSIC_STOP_AT = 24.8;
+const MUSIC_FADE_AT = 22.8;
+const MUSIC_STOP_AT = 24.4;
 
 // The requested single couplet appears in sync with the first two vocal onsets.
 const POEM = [
