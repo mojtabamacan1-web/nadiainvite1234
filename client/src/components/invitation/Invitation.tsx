@@ -24,7 +24,6 @@ type FadeStep = { at: number; dur: number; dy: number };
 
 const FADE_STEPS = {
   basmala: { at: 3.9, dur: 1.0, dy: 10 },
-  hearts: { at: 7.0, dur: 0.7, dy: 8 },
   poem0: { at: 8.5, dur: 0.9, dy: 14 },
   poem1: { at: 17.3, dur: 0.9, dy: 14 },
   attr: { at: 23.8, dur: 0.9, dy: 10 },
@@ -41,15 +40,6 @@ type FadeStepId = keyof typeof FADE_STEPS;
 
 const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const ease = (p: number) => 1 - Math.pow(1 - clamp01(p), 3);
-
-function HeartOrnament() {
-  return (
-    <svg viewBox="0 0 46 26" width="42" height="24" aria-hidden="true" style={{ transform: "rotate(-10deg)" }}>
-      <path d="M2 18.5 C0.8 10 6 2.8 13 2.8 C19 2.8 22 9 20 14.2 C18.2 18.8 9.8 21.8 4.5 20.2 Z" fill="#161616" />
-      <path d="M24 18.5 C22.8 10 28 2.8 35 2.8 C41 2.8 44 9 42 14.2 C40.2 18.8 31.8 21.8 26.5 20.2 Z" fill="#161616" />
-    </svg>
-  );
-}
 
 type Mode = "gate" | "playing" | "ended";
 
@@ -275,10 +265,7 @@ export default function Invitation() {
         {/* ---------- title & poem ---------- */}
         <div ref={setEl("title")} style={{ position: "absolute", inset: 0 }}>
           <div className="inv-text inv-basmala" ref={setEl("basmala")}>به نام پروردگار مهر</div>
-          <div className="inv-names inv-text" ref={setEl("names")}>نادیا و مجتبی</div>
-          <div className="inv-hearts inv-text" ref={setEl("hearts")}>
-            <HeartOrnament />
-          </div>
+          <div className="inv-names inv-text" ref={setEl("names")}>نادیا و مج<span className="inv-t-dotfix">ٮ</span>بی</div>
           <div className="inv-poem" ref={setEl("poemWrap")}>
             {POEM.map((line, i) => (
               <div
@@ -314,7 +301,7 @@ export default function Invitation() {
         {mode === "gate" && (
           <div className={`inv-gate ${gateReady ? "is-ready" : ""}`} ref={setEl("gate")}>
             <div className="inv-gate-basmala">به نام پروردگار مهر</div>
-            <div className="inv-gate-names">نادیا و مجتبی</div>
+            <div className="inv-gate-names">نادیا و مج<span className="inv-t-dotfix">ٮ</span>بی</div>
             <div className="inv-gate-btn">
               <Music size={20} strokeWidth={1.6} />
               برای دیدن دعوت‌نامه لمس کنید

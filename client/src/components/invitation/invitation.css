@@ -94,10 +94,20 @@
   font-weight: 400;
   text-rendering: geometricPrecision;
 }
-.inv-hearts {
-  top: 484px;
-  height: 34px;
-  opacity: 0;
+.inv-t-dotfix {
+  position: relative;
+  display: inline-block;
+}
+.inv-t-dotfix::after {
+  content: "••";
+  position: absolute;
+  left: 50%;
+  top: -0.2em;
+  transform: translateX(-50%);
+  font-family: Arial, sans-serif;
+  font-size: 0.28em;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
 }
 .inv-poem {
   position: absolute;
