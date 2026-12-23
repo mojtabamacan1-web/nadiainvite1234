@@ -86,19 +86,32 @@
 
 .inv-basmala { top: 160px; height: 90px; font-size: 31px; }
 .inv-names {
-  top: 306px;
-  height: 150px;
-  font-size: 80px;
+  top: 278px;
+  height: 140px;
+  font-size: 76px;
   letter-spacing: 0;
 }
+.inv-surnames {
+  top: 418px;
+  height: 56px;
+  font-size: 32px;
+  opacity: 0;
+}
+.inv-surnames .dash {
+  font-family: "Vazirmatn", Arial, sans-serif;
+  font-weight: 500;
+  padding: 0 5px;
+  position: relative;
+  top: -3px;
+}
 .inv-hearts {
-  top: 448px;
+  top: 484px;
   height: 34px;
   opacity: 0;
 }
 .inv-poem {
   position: absolute;
-  top: 512px;
+  top: 520px;
   right: 176px;
   left: 90px;
   text-align: right;
@@ -106,15 +119,15 @@
   will-change: transform;
 }
 .inv-line {
-  height: 80px;
-  font-size: 29.5px;
-  line-height: 80px;
+  height: 76px;
+  font-size: 28.5px;
+  line-height: 76px;
   white-space: nowrap;
   opacity: 0;
 }
 .inv-attr {
   position: absolute;
-  top: 846px;
+  top: 826px;
   right: 180px;
   font-size: 27px;
   color: #161616;
@@ -128,7 +141,7 @@
   position: relative;
   top: -3px;
 }
-.inv-closing { top: 1005px; height: 100px; font-size: 41px; }
+.inv-closing { top: 980px; height: 100px; font-size: 40px; }
 
 /* ---------- details ---------- */
 .inv-details { position: absolute; inset: 0; opacity: 0; }
@@ -137,8 +150,9 @@
 .inv-date { top: 398px; height: 92px; font-size: 41px; }
 .inv-time { top: 490px; height: 66px; font-size: 31px; }
 .inv-venue { top: 648px; height: 96px; font-size: 36px; }
-.inv-hint { top: 922px; height: 56px; font-size: 25px; }
-.inv-note { top: 984px; height: 84px; font-size: 27px; }
+.inv-addr { top: 712px; height: 52px; font-size: 25.5px; }
+.inv-hint { top: 916px; height: 56px; font-size: 25px; }
+.inv-note { top: 974px; height: 84px; font-size: 26px; }
 .inv-hint .latin {
   font-family: "Vazirmatn", Arial, sans-serif;
   font-weight: 500;
@@ -158,7 +172,7 @@
 .inv-vline-2 { top: 562px; height: 82px; }
 .inv-qr {
   position: absolute;
-  top: 784px;
+  top: 774px;
   left: 50%;
   width: 132px;
   height: 132px;
@@ -185,7 +199,9 @@
 }
 .inv-gate.is-ready { opacity: 1; pointer-events: auto; }
 .inv-gate-basmala { font-size: 30px; color: #161616; margin-top: -40px; }
-.inv-gate-names { font-size: 76px; color: #161616; line-height: 1.6; margin: 6px 0 18px; }
+.inv-gate-names { font-size: 72px; color: #161616; line-height: 1.6; margin: 6px 0 0; }
+.inv-gate-surnames { font-size: 28px; color: #161616; margin: -4px 0 22px; }
+.inv-gate-surnames .dash { font-family: "Vazirmatn", Arial, sans-serif; padding: 0 4px; position: relative; top: -2px; }
 .inv-gate-btn {
   display: flex;
   align-items: center;

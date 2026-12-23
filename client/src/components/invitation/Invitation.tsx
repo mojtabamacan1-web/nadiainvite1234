@@ -23,7 +23,8 @@ type FadeStep = { at: number; dur: number; dy: number };
 
 const FADE_STEPS = {
   basmala: { at: 3.9, dur: 1.0, dy: 10 },
-  hearts: { at: 6.9, dur: 0.7, dy: 8 },
+  surnames: { at: 5.6, dur: 0.9, dy: 8 },
+  hearts: { at: 7.0, dur: 0.7, dy: 8 },
   poem0: { at: 8.4, dur: 1.1, dy: 16 },
   poem1: { at: 11.8, dur: 1.1, dy: 16 },
   poem2: { at: 15.4, dur: 1.1, dy: 16 },
@@ -34,6 +35,7 @@ const FADE_STEPS = {
   dDate: { at: 33.0, dur: 1.0, dy: 12 },
   dTime: { at: 34.0, dur: 1.0, dy: 10 },
   dVenue: { at: 35.2, dur: 1.1, dy: 12 },
+  dAddr: { at: 36.2, dur: 1.0, dy: 8 },
   qr: { at: 39.4, dur: 1.0, dy: 10 },
   dHint: { at: 41.4, dur: 0.9, dy: 8 },
   dNote: { at: 43.6, dur: 1.0, dy: 8 },
@@ -279,7 +281,10 @@ export default function Invitation() {
         {/* ---------- title & poem ---------- */}
         <div ref={setEl("title")} style={{ position: "absolute", inset: 0 }}>
           <div className="inv-text inv-basmala" ref={setEl("basmala")}>به نام پروردگار مهر</div>
-          <div className="inv-names inv-text" ref={setEl("names")}>حانیه و احسان</div>
+          <div className="inv-names inv-text" ref={setEl("names")}>نادیا و مجتبی</div>
+          <div className="inv-surnames inv-text" ref={setEl("surnames")}>
+            فتوحی<span className="dash">_</span>زارع
+          </div>
           <div className="inv-hearts inv-text" ref={setEl("hearts")}>
             <HeartOrnament />
           </div>
@@ -304,10 +309,11 @@ export default function Invitation() {
         <div className="inv-details" ref={setEl("details")}>
           <div className="inv-text inv-dtitle" ref={setEl("dTitle")}>موعد دیدار ما</div>
           <div className="inv-vline inv-vline-1" ref={setEl("vline1")} />
-          <div className="inv-text inv-date" ref={setEl("dDate")}>پنجشنبه / ۳۰ / مهر / ۱۴۰۵</div>
-          <div className="inv-text inv-time" ref={setEl("dTime")}>از ساعت ۱۸ تا پاسی از شب</div>
+          <div className="inv-text inv-date" ref={setEl("dDate")}>جمعه / ۲ / بهمن / ۱۴۰۵</div>
+          <div className="inv-text inv-time" ref={setEl("dTime")}>از ساعت ۳ بعد از ظهر تا ۶ عصر</div>
           <div className="inv-vline inv-vline-2" ref={setEl("vline2")} />
-          <div className="inv-text inv-venue" ref={setEl("dVenue")}>میزبان شماییم در «عمارت ماندگار» چهارباغ</div>
+          <div className="inv-text inv-venue" ref={setEl("dVenue")}>میزبان شماییم در «تالار فرهنگیان» صفائیه</div>
+          <div className="inv-text inv-addr" ref={setEl("dAddr")}>یزد، بلوار تیمسار فلاحی، خیابان عدالت، سالن یاقوت</div>
           <div className="inv-qr" ref={setEl("qr")} style={{ backgroundImage: `url(${qrUrl})` }} />
           <div className="inv-text inv-hint" ref={setEl("dHint")}>
             جهت مسیریابی <span className="latin">QR</span> را اسکن کنید
@@ -321,7 +327,8 @@ export default function Invitation() {
         {mode === "gate" && (
           <div className={`inv-gate ${gateReady ? "is-ready" : ""}`} ref={setEl("gate")}>
             <div className="inv-gate-basmala">به نام پروردگار مهر</div>
-            <div className="inv-gate-names">حانیه و احسان</div>
+            <div className="inv-gate-names">نادیا و مجتبی</div>
+            <div className="inv-gate-surnames">فتوحی<span className="dash">_</span>زارع</div>
             <div className="inv-gate-btn">
               <Music size={20} strokeWidth={1.6} />
               برای دیدن دعوت‌نامه لمس کنید

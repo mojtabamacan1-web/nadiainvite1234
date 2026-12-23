@@ -12,12 +12,17 @@ The web invitation must look and behave like the uploaded reference video
   only for the Latin "QR".
 - Same text content (verbatim from the video):
   - به نام پروردگار مهر
-  - حانیه و احسان
   - Poem (4 lines) by «برزا_ آقاباری» and closing «حضور پر مهرتان گرمابخش بزم عشق است»
-  - موعد دیدار ما — پنجشنبه / ۳۰ / مهر / ۱۴۰۵ — از ساعت ۱۸ تا پاسی از شب
-  - میزبان شماییم در «عمارت ماندگار» چهارباغ
-  - QR + «جهت مسیریابی QR را اسکن کنید»
-  - «چنانچه افتخار میزبانی از شما را نداریم، لطفا ما را مطلع فرمایید.»
+  - «جهت مسیریابی QR را اسکن کنید» and «چنانچه افتخار میزبانی از شما را نداریم، لطفا ما را مطلع فرمایید.»
+
+## R4. Couple and event details (user-provided)
+- Names: **نادیا و مجتبی** — surnames **فتوحی _ زارع** (shown smaller under the names).
+- Date: **جمعه / ۲ / بهمن / ۱۴۰۵**
+- Time: **از ساعت ۳ بعد از ظهر تا ۶ عصر** (mehmani ataft/shirinini)
+- Venue: **میزبان شماییم در «تالار فرهنگیان» صفائیه**
+- Address line: **یزد، بلوار تیمسار فلاحی، خیابان عدالت، سالن یاقوت**
+- QR location: Google Maps search for «مرکز آموزشی رفاهی فرهنگیان — تالار فرهنگیان یزد»
+  (Yazd, Safaieh, Teymsar Fallahi Blvd, Edalat St).
 - The original designer watermark (@Cart_hamis) and the video's ad banner are not reproduced.
 
 ## R2. Use the user's supplied photo

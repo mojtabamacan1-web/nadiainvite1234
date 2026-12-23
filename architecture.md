@@ -20,17 +20,17 @@ gold frame and timing.
 | `client/src/assets/fonts/IranNastaliq-Web.woff2` | Nastaliq font (font-store/font-IranNastaliq) |
 | `client/src/assets/images/couple.jpg` | Intro photo supplied by the user |
 | `client/src/assets/images/frame.webp` | Transparent gold filigree frame (AI-generated) |
-| `client/src/assets/images/qr.png` | Navigation QR → Google Maps "عمارت ماندگار چهارباغ" |
+| `client/src/assets/images/qr.png` | Navigation QR → Google Maps "تالار فرهنگیان یزد" |
 | `client/src/assets/audio/music.mp3` | Music track extracted from the reference video |
 | `client/public/manus-routes.json` | Route manifest: `/` |
 
 ## Timeline (seconds)
 - 0–3.2 intro photo, slow push-in.
 - 2.7–3.9 photo blurs (4px) under a cream veil; 3.4–4.4 gold frame fades in.
-- 3.9 basmala → 4.6–6.6 names wipe from right → 6.9 heart ornament.
+- 3.9 basmala → 4.6–6.6 names wipe from right → 5.6 surnames → 7.0 heart ornament.
 - 8.4 / 11.8 / 15.4 / 19.0 poem lines → 22.6 attribution → 25.4 closing line.
 - 31.5–32.3 title fades out, details fade in: 31.8 title, 33.0 date, 34.0 time,
-  35.2 venue, 39.4 QR, 41.4 hint, 43.6 note.
+  35.2 venue, 36.2 address, 39.4 QR, 41.4 hint, 43.6 note.
 - 55.2–56.05 fade to black → replay button.
 
 ## Behaviour
