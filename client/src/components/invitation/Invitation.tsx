@@ -76,7 +76,9 @@ export default function Invitation() {
   /* ---------- render a frame of the timeline ---------- */
   const render = useCallback(() => {
     const e = els.current;
-    const t = modeRef.current === "gate" ? 0 : now();
+    const clockT = now();
+    const audio = audioRef.current;
+    const t = modeRef.current === "gate" ? 0 : audio && !silentRef.current && !audio.paused ? audio.currentTime : clockT;
 
     // background photo: gentle push-in, then blur + cream veil
     const intro = ease(t / 3.2);
@@ -95,7 +97,6 @@ export default function Invitation() {
     if (e.details) e.details.style.opacity = clamp01((t - DETAILS_AT) / 0.8).toFixed(4);
 
     // Let the single couplet finish, then fade the music out gently.
-    const audio = audioRef.current;
     if (audio) {
       const volume = 1 - clamp01((t - MUSIC_FADE_AT) / (MUSIC_STOP_AT - MUSIC_FADE_AT));
       audio.volume = volume;
