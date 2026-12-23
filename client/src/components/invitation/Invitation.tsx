@@ -13,8 +13,6 @@ const SHOW_END = 70;
 const FADE_TO_BLACK_AT = 69;
 const REPLAY_AT = 70.3;
 const DETAILS_AT = 32;
-const MUSIC_FADE_AT = 22.8;
-const MUSIC_STOP_AT = 24.4;
 
 // The requested single couplet appears in sync with the first two vocal onsets.
 const POEM = [
@@ -95,13 +93,6 @@ export default function Invitation() {
     const titleOut = 1 - clamp01((t - (DETAILS_AT - 0.8)) / 0.8);
     if (e.title) e.title.style.opacity = (titleIn * titleOut).toFixed(4);
     if (e.details) e.details.style.opacity = clamp01((t - DETAILS_AT) / 0.8).toFixed(4);
-
-    // Let the single couplet finish, then fade the music out gently.
-    if (audio) {
-      const volume = 1 - clamp01((t - MUSIC_FADE_AT) / (MUSIC_STOP_AT - MUSIC_FADE_AT));
-      audio.volume = volume;
-      if (t >= MUSIC_STOP_AT && !audio.paused) audio.pause();
-    }
 
     // names: wipe reveal from right to left
     const np = ease((t - 4.6) / 2.0);
@@ -196,7 +187,7 @@ export default function Invitation() {
       const next = !m;
       if (audio) {
         audio.muted = next;
-        if (!next && audio.paused && modeRef.current === "playing" && now() < MUSIC_STOP_AT) {
+        if (!next && audio.paused && !audio.ended && modeRef.current === "playing") {
           audio.currentTime = now();
           audio.play().catch(() => undefined);
         }
@@ -227,7 +218,7 @@ export default function Invitation() {
       } else if (modeRef.current === "playing" && !clock.current.running) {
         clock.current.wall = performance.now();
         clock.current.running = true;
-        if (audio && !silentRef.current && clock.current.offset < MUSIC_STOP_AT) {
+        if (audio && !silentRef.current && !audio.ended) {
           audio.currentTime = clock.current.offset;
           audio.play().catch(() => undefined);
         }
