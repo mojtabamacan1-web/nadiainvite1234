@@ -90,7 +90,7 @@
   height: 140px;
   font-size: 76px;
   letter-spacing: 0;
-  font-family: "NotoSansArabic", sans-serif;
+  font-family: "IranNastaliq", "Noto Nastaliq Urdu", serif;
   font-weight: 400;
   text-rendering: geometricPrecision;
 }
@@ -190,7 +190,7 @@
 }
 .inv-gate.is-ready { opacity: 1; pointer-events: auto; }
 .inv-gate-basmala { font-size: 30px; color: #161616; margin-top: -40px; }
-.inv-gate-names { font-family: "NotoSansArabic", sans-serif; font-size: 72px; color: #161616; line-height: 1.6; margin: 6px 0 0; }
+.inv-gate-names { font-family: "IranNastaliq", "Noto Nastaliq Urdu", serif; font-size: 72px; color: #161616; line-height: 1.6; margin: 6px 0 0; }
 .inv-gate-surnames { font-size: 28px; color: #161616; margin: -4px 0 22px; }
 .inv-gate-surnames .dash { font-family: "Vazirmatn", Arial, sans-serif; padding: 0 4px; position: relative; top: -2px; }
 .inv-gate-btn {
