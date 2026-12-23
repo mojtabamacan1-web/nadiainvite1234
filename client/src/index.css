@@ -189,6 +189,14 @@
   font-display: block;
 }
 
+@font-face {
+  font-family: "NotoNaskhArabic";
+  src: url("./assets/fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
 html,
 body,
 #root {
