@@ -129,6 +129,7 @@ export default function Invitation() {
     if (e.sound) e.sound.classList.toggle("is-on", modeRef.current !== "gate");
 
     if (t >= REPLAY_AT && modeRef.current === "playing") {
+      audioRef.current?.pause();
       clock.current.offset += performance.now() - clock.current.wall;
       clock.current.wall = performance.now();
       clock.current.running = false;
@@ -334,6 +335,7 @@ export default function Invitation() {
           ref={audioRef}
           src={musicUrl}
           preload="auto"
+          loop
           playsInline
         />
       </div>
