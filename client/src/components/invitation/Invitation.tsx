@@ -7,11 +7,10 @@ import "./invitation.css";
 
 const STAGE_W = 720;
 const STAGE_H = 1280;
-// The show runs a little past the song (which ends at ~56 s) so the event
-// details stay long enough to read and scan the QR.
-const SHOW_END = 70;
-const FADE_TO_BLACK_AT = 69;
-const REPLAY_AT = 70.3;
+// Match the reference video's 56-second timeline.
+const SHOW_END = 56;
+const FADE_TO_BLACK_AT = 55;
+const REPLAY_AT = 56.05;
 const DETAILS_AT = 32;
 
 // The requested single couplet appears in sync with the first two vocal onsets.
