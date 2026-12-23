@@ -265,7 +265,7 @@ export default function Invitation() {
         {/* ---------- title & poem ---------- */}
         <div ref={setEl("title")} style={{ position: "absolute", inset: 0 }}>
           <div className="inv-text inv-basmala" ref={setEl("basmala")}>به نام پروردگار مهر</div>
-          <div className="inv-names inv-text" ref={setEl("names")}>نادیا و مج<span className="inv-t-dotfix">ٮ</span>بی</div>
+          <div className="inv-names inv-text" ref={setEl("names")}>نادیا و مجتبی</div>
           <div className="inv-poem" ref={setEl("poemWrap")}>
             {POEM.map((line, i) => (
               <div
@@ -301,7 +301,7 @@ export default function Invitation() {
         {mode === "gate" && (
           <div className={`inv-gate ${gateReady ? "is-ready" : ""}`} ref={setEl("gate")}>
             <div className="inv-gate-basmala">به نام پروردگار مهر</div>
-            <div className="inv-gate-names">نادیا و مج<span className="inv-t-dotfix">ٮ</span>بی</div>
+            <div className="inv-gate-names">نادیا و مجتبی</div>
             <div className="inv-gate-btn">
               <Music size={20} strokeWidth={1.6} />
               برای دیدن دعوت‌نامه لمس کنید
