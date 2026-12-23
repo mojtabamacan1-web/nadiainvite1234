@@ -129,7 +129,7 @@
   position: relative;
   top: -3px;
 }
-.inv-closing { top: 780px; height: 100px; font-size: 38px; }
+.inv-closing { top: 840px; height: 100px; font-size: 38px; }
 
 /* ---------- details ---------- */
 .inv-details { position: absolute; inset: 0; opacity: 0; }
