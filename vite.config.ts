@@ -171,6 +171,9 @@ function vitePluginPublicPlatformConfig(): Plugin {
 const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
 
 export default defineConfig({
+  // Relative base keeps the static build working at a domain root (Manus)
+  // and under a GitHub Pages project path (/nadiainvite/).
+  base: "./",
   plugins,
   resolve: {
     alias: {

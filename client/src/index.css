@@ -179,3 +179,27 @@
     }
   }
 }
+
+/* ---------- Invitation global setup ---------- */
+@font-face {
+  font-family: "IranNastaliq";
+  src: url("./assets/fonts/IranNastaliq-Web.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
