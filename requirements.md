@@ -6,23 +6,22 @@ The web invitation must look and behave like the uploaded reference video
 
 - Same music: the audio track of the reference video (male vocal ballad with the poem).
 - Same animations: intro photo push-in, cream veil + blur, gold frame fade-in, names wipe
-  reveal, poem lines appearing one by one, details section with growing vertical rules,
-  QR fade-in, final fade to black.
+  reveal, one couplet appearing line by line, details section with growing vertical rules,
+  and final fade to black.
 - Same fonts: IranNastaliq (Nastaliq calligraphy) for every text; a clean sans (Vazirmatn)
   only for the Latin "QR".
-- Same text content (verbatim from the video):
+- Same text content (verbatim from the video, with the requested personalization):
   - به نام پروردگار مهر
-  - Poem (4 lines) by «برزا_ آقاباری» and closing «حضور پر مهرتان گرمابخش بزم عشق است»
-  - «جهت مسیریابی QR را اسکن کنید» and «چنانچه افتخار میزبانی از شما را نداریم، لطفا ما را مطلع فرمایید.»
+  - One couplet, followed by centered «فتوحی و زارع» and closing «حضور پر مهرتان گرمابخش بزم عشق است»
+  - «چنانچه افتخار میزبانی از شما را نداریم، لطفا ما را مطلع فرمایید.»
 
 ## R4. Couple and event details (user-provided)
-- Names: **نادیا و مجتبی** — surnames **فتوحی _ زارع** (shown smaller under the names).
+- Names: **نادیا و مجتبی** — centered surname credit **فتوحی و زارع** below the couplet.
 - Date: **جمعه / ۲ / بهمن / ۱۴۰۵**
 - Time: **از ساعت ۳ بعد از ظهر تا ۶ عصر** (mehmani ataft/shirinini)
 - Venue: **میزبان شماییم در «تالار فرهنگیان» صفائیه**
 - Address line: **یزد، بلوار تیمسار فلاحی، خیابان عدالت، سالن یاقوت**
-- QR location: Google Maps search for «مرکز آموزشی رفاهی فرهنگیان — تالار فرهنگیان یزد»
-  (Yazd, Safaieh, Teymsar Fallahi Blvd, Edalat St).
+- The QR code is intentionally omitted by request.
 - The original designer watermark (@Cart_hamis) and the video's ad banner are not reproduced.
 
 ## R2. Use the user's supplied photo

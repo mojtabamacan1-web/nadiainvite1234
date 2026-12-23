@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Music, RotateCcw, VolumeX } from "lucide-react";
 import coupleUrl from "@/assets/images/couple.jpg";
 import frameUrl from "@/assets/images/frame.webp";
-import qrUrl from "@/assets/images/qr.png";
 import musicUrl from "@/assets/audio/music.mp3";
 import "./invitation.css";
 
@@ -13,16 +12,12 @@ const STAGE_H = 1280;
 const SHOW_END = 70;
 const FADE_TO_BLACK_AT = 69;
 const REPLAY_AT = 70.3;
+const DETAILS_AT = 32;
 
-// Lines appear exactly when they are sung in the track (vocal onsets measured
-// from the audio: 8.5, 17.3, 23.75, 32.95, 41.8, 51.85 s).
+// The requested single couplet appears in sync with the first two vocal onsets.
 const POEM = [
   "عمری به هر کوی و گذر گشتم که پیدایت کنم",
   "اکنون که پیدا کرده‌ام بنشین تماشایت کنم",
-  "بنشین که با من هر نظر با چشم دل با چشم سر",
-  "هر لحظه خود را مست‌تر از روی زیبایت کنم",
-  "ای چشم تو شیشه عمر من",
-  "آغوش تو غربتم روتم",
 ];
 
 type FadeStep = { at: number; dur: number; dy: number };
@@ -32,20 +27,14 @@ const FADE_STEPS = {
   hearts: { at: 7.0, dur: 0.7, dy: 8 },
   poem0: { at: 8.5, dur: 0.9, dy: 14 },
   poem1: { at: 17.3, dur: 0.9, dy: 14 },
-  poem2: { at: 23.75, dur: 0.9, dy: 14 },
-  poem3: { at: 32.95, dur: 0.9, dy: 14 },
-  poem4: { at: 41.8, dur: 0.9, dy: 14 },
-  poem5: { at: 51.85, dur: 0.9, dy: 14 },
-  attr: { at: 53.6, dur: 0.9, dy: 10 },
-  closing: { at: 56.2, dur: 1.0, dy: 12 },
-  dTitle: { at: 58.5, dur: 0.9, dy: 10 },
-  dDate: { at: 59.4, dur: 0.9, dy: 12 },
-  dTime: { at: 60.0, dur: 0.9, dy: 10 },
-  dVenue: { at: 60.6, dur: 0.9, dy: 12 },
-  dAddr: { at: 61.2, dur: 0.9, dy: 8 },
-  qr: { at: 62.2, dur: 0.9, dy: 10 },
-  dHint: { at: 63.0, dur: 0.8, dy: 8 },
-  dNote: { at: 63.8, dur: 0.9, dy: 8 },
+  attr: { at: 23.8, dur: 0.9, dy: 10 },
+  closing: { at: 27.0, dur: 1.0, dy: 12 },
+  dTitle: { at: 32.0, dur: 0.9, dy: 10 },
+  dDate: { at: 33.0, dur: 0.9, dy: 12 },
+  dTime: { at: 33.7, dur: 0.9, dy: 10 },
+  dVenue: { at: 34.5, dur: 0.9, dy: 12 },
+  dAddr: { at: 35.3, dur: 0.9, dy: 8 },
+  dNote: { at: 36.5, dur: 0.9, dy: 8 },
 } satisfies Record<string, FadeStep>;
 
 type FadeStepId = keyof typeof FADE_STEPS;
@@ -109,9 +98,12 @@ export default function Invitation() {
 
     // title section in/out
     const titleIn = clamp01((t - 3.6) / 0.4);
-    const titleOut = 1 - clamp01((t - 57.4) / 0.8);
+    const titleOut = 1 - clamp01((t - (DETAILS_AT - 0.8)) / 0.8);
     if (e.title) e.title.style.opacity = (titleIn * titleOut).toFixed(4);
-    if (e.details) e.details.style.opacity = clamp01((t - 58.0) / 0.8).toFixed(4);
+    if (e.details) e.details.style.opacity = clamp01((t - DETAILS_AT) / 0.8).toFixed(4);
+
+    // The requested details page is silent.
+    if (t >= DETAILS_AT && audioRef.current && !audioRef.current.paused) audioRef.current.pause();
 
     // names: wipe reveal from right to left
     const np = ease((t - 4.6) / 2.0);
@@ -121,8 +113,8 @@ export default function Invitation() {
       e.names.style.transform = `scale(${(1.05 - 0.05 * np).toFixed(4)})`;
     }
 
-    // poem block drifts down slightly as lines are added
-    if (e.poemWrap) e.poemWrap.style.transform = `translateY(${(10 * clamp01((t - 23.75) / 6)).toFixed(2)}px)`;
+    // poem block drifts down slightly as the couplet completes
+    if (e.poemWrap) e.poemWrap.style.transform = `translateY(${(6 * clamp01((t - 17.3) / 4)).toFixed(2)}px)`;
 
     // fades
     (Object.keys(FADE_STEPS) as FadeStepId[]).forEach(id => {
@@ -131,8 +123,8 @@ export default function Invitation() {
       const s = FADE_STEPS[id];
       const p = ease((t - s.at) / s.dur);
       el.style.opacity = p.toFixed(4);
-      const ty = id === "qr" ? 0 : (1 - p) * s.dy;
-      const sc = id === "qr" ? 0.92 + 0.08 * p : 1;
+      const ty = (1 - p) * s.dy;
+      const sc = 1;
       el.style.transform = `translateY(${ty.toFixed(2)}px) scale(${sc.toFixed(4)})`;
     });
 
@@ -203,7 +195,7 @@ export default function Invitation() {
       const next = !m;
       if (audio) {
         audio.muted = next;
-        if (!next && audio.paused && modeRef.current === "playing") {
+        if (!next && audio.paused && modeRef.current === "playing" && now() < DETAILS_AT) {
           audio.currentTime = now();
           audio.play().catch(() => undefined);
         }
@@ -316,10 +308,6 @@ export default function Invitation() {
           <div className="inv-vline inv-vline-2" ref={setEl("vline2")} />
           <div className="inv-text inv-venue" ref={setEl("dVenue")}>میزبان شماییم در «تالار فرهنگیان» صفائیه</div>
           <div className="inv-text inv-addr" ref={setEl("dAddr")}>یزد، بلوار تیمسار فلاحی، خیابان عدالت، سالن یاقوت</div>
-          <div className="inv-qr" ref={setEl("qr")} style={{ backgroundImage: `url(${qrUrl})` }} />
-          <div className="inv-text inv-hint" ref={setEl("dHint")}>
-            جهت مسیریابی <span className="latin">QR</span> را اسکن کنید
-          </div>
           <div className="inv-text inv-note" ref={setEl("dNote")}>چنانچه افتخار میزبانی از شما را نداریم، لطفا ما را مطلع فرمایید.</div>
         </div>
 

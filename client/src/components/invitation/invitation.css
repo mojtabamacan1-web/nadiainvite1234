@@ -101,25 +101,27 @@
 }
 .inv-poem {
   position: absolute;
-  top: 504px;
-  right: 176px;
-  left: 90px;
-  text-align: right;
+  top: 540px;
+  right: 132px;
+  left: 72px;
+  text-align: center;
   color: #161616;
   will-change: transform;
 }
 .inv-line {
-  height: 66px;
-  font-size: 27px;
-  line-height: 66px;
+  height: 74px;
+  font-size: 32px;
+  line-height: 74px;
   white-space: nowrap;
   opacity: 0;
 }
 .inv-attr {
   position: absolute;
-  top: 902px;
-  right: 180px;
-  font-size: 27px;
+  top: 706px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 30px;
   color: #161616;
   white-space: nowrap;
   opacity: 0;
@@ -132,7 +134,7 @@
   position: relative;
   top: -3px;
 }
-.inv-closing { top: 972px; height: 100px; font-size: 38px; }
+.inv-closing { top: 780px; height: 100px; font-size: 38px; }
 
 /* ---------- details ---------- */
 .inv-details { position: absolute; inset: 0; opacity: 0; }
@@ -142,8 +144,7 @@
 .inv-time { top: 490px; height: 66px; font-size: 31px; }
 .inv-venue { top: 648px; height: 96px; font-size: 36px; }
 .inv-addr { top: 712px; height: 52px; font-size: 25.5px; }
-.inv-hint { top: 916px; height: 56px; font-size: 25px; }
-.inv-note { top: 974px; height: 84px; font-size: 26px; }
+.inv-note { top: 850px; height: 84px; font-size: 26px; }
 .inv-hint .latin {
   font-family: "Vazirmatn", Arial, sans-serif;
   font-weight: 500;
@@ -161,18 +162,6 @@
 }
 .inv-vline-1 { top: 244px; height: 156px; }
 .inv-vline-2 { top: 562px; height: 82px; }
-.inv-qr {
-  position: absolute;
-  top: 774px;
-  left: 50%;
-  width: 132px;
-  height: 132px;
-  margin-left: -66px;
-  background-size: 100% 100%;
-  opacity: 0;
-  box-shadow: 0 2px 14px rgba(90, 70, 40, 0.12);
-}
-
 /* ---------- gate ---------- */
 .inv-gate {
   position: absolute;
