@@ -76,7 +76,7 @@ export default function Invitation() {
     const e = els.current;
     const clockT = now();
     const audio = audioRef.current;
-    const t = modeRef.current === "gate" ? 0 : audio && !silentRef.current && !audio.paused ? audio.currentTime : clockT;
+    const t = modeRef.current === "gate" ? 0 : clockT;
 
     // background photo: gentle push-in, then blur + cream veil
     const intro = ease(t / 3.2);
@@ -339,6 +339,7 @@ export default function Invitation() {
           ref={audioRef}
           src={musicUrl}
           preload="auto"
+          loop
           playsInline
         />
       </div>
