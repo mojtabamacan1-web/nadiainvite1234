@@ -102,9 +102,6 @@ export default function Invitation() {
     if (e.title) e.title.style.opacity = (titleIn * titleOut).toFixed(4);
     if (e.details) e.details.style.opacity = clamp01((t - DETAILS_AT) / 0.8).toFixed(4);
 
-    // The requested details page is silent.
-    if (t >= DETAILS_AT && audioRef.current && !audioRef.current.paused) audioRef.current.pause();
-
     // names: wipe reveal from right to left
     const np = ease((t - 4.6) / 2.0);
     if (e.names) {
@@ -195,7 +192,7 @@ export default function Invitation() {
       const next = !m;
       if (audio) {
         audio.muted = next;
-        if (!next && audio.paused && modeRef.current === "playing" && now() < DETAILS_AT) {
+        if (!next && audio.paused && modeRef.current === "playing") {
           audio.currentTime = now();
           audio.play().catch(() => undefined);
         }
