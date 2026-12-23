@@ -29,7 +29,6 @@ type FadeStep = { at: number; dur: number; dy: number };
 
 const FADE_STEPS = {
   basmala: { at: 3.9, dur: 1.0, dy: 10 },
-  surnames: { at: 5.6, dur: 0.9, dy: 8 },
   hearts: { at: 7.0, dur: 0.7, dy: 8 },
   poem0: { at: 8.5, dur: 0.9, dy: 14 },
   poem1: { at: 17.3, dur: 0.9, dy: 14 },
@@ -288,9 +287,6 @@ export default function Invitation() {
         <div ref={setEl("title")} style={{ position: "absolute", inset: 0 }}>
           <div className="inv-text inv-basmala" ref={setEl("basmala")}>به نام پروردگار مهر</div>
           <div className="inv-names inv-text" ref={setEl("names")}>نادیا و مجتبی</div>
-          <div className="inv-surnames inv-text" ref={setEl("surnames")}>
-            فتوحی<span className="dash">_</span>زارع
-          </div>
           <div className="inv-hearts inv-text" ref={setEl("hearts")}>
             <HeartOrnament />
           </div>
@@ -306,7 +302,7 @@ export default function Invitation() {
             ))}
           </div>
           <div className="inv-attr" ref={setEl("attr")}>
-            برزا<span className="dash">_</span>آقاباری
+            فتوحی و زارع
           </div>
           <div className="inv-text inv-closing" ref={setEl("closing")}>حضور پر مهرتان گرمابخش بزم عشق است</div>
         </div>
@@ -334,7 +330,6 @@ export default function Invitation() {
           <div className={`inv-gate ${gateReady ? "is-ready" : ""}`} ref={setEl("gate")}>
             <div className="inv-gate-basmala">به نام پروردگار مهر</div>
             <div className="inv-gate-names">نادیا و مجتبی</div>
-            <div className="inv-gate-surnames">فتوحی<span className="dash">_</span>زارع</div>
             <div className="inv-gate-btn">
               <Music size={20} strokeWidth={1.6} />
               برای دیدن دعوت‌نامه لمس کنید

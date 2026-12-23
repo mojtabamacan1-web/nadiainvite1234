@@ -90,19 +90,7 @@
   height: 140px;
   font-size: 76px;
   letter-spacing: 0;
-}
-.inv-surnames {
-  top: 418px;
-  height: 56px;
-  font-size: 32px;
-  opacity: 0;
-}
-.inv-surnames .dash {
-  font-family: "Vazirmatn", Arial, sans-serif;
-  font-weight: 500;
-  padding: 0 5px;
-  position: relative;
-  top: -3px;
+  text-rendering: geometricPrecision;
 }
 .inv-hearts {
   top: 484px;
@@ -133,6 +121,7 @@
   color: #161616;
   white-space: nowrap;
   opacity: 0;
+  text-rendering: geometricPrecision;
 }
 .inv-attr .dash {
   font-family: "Vazirmatn", Arial, sans-serif;
