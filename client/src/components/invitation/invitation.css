@@ -142,7 +142,7 @@
 .inv-time { top: 490px; height: 66px; font-size: 31px; }
 .inv-venue { top: 648px; height: 96px; font-size: 36px; }
 .inv-addr { top: 712px; height: 52px; font-size: 25.5px; }
-.inv-note { top: 850px; height: 84px; font-size: 26px; }
+.inv-note { top: 1060px; height: 84px; font-size: 26px; }
 .inv-hint .latin {
   font-family: "Vazirmatn", Arial, sans-serif;
   font-weight: 500;
