@@ -12,6 +12,7 @@ const SHOW_END = 56;
 const FADE_TO_BLACK_AT = 55;
 const REPLAY_AT = 56.05;
 const DETAILS_AT = 32;
+const TEXT_REVEAL_DUR = 2.8;
 
 // The requested single couplet appears in sync with the first two vocal onsets.
 const POEM = [
@@ -94,7 +95,7 @@ export default function Invitation() {
     if (e.details) e.details.style.opacity = clamp01((t - DETAILS_AT) / 0.8).toFixed(4);
 
     // names: wipe reveal from right to left
-    const np = ease((t - 4.6) / 2.0);
+    const np = ease((t - 4.6) / TEXT_REVEAL_DUR);
     if (e.names) {
       e.names.style.opacity = t >= 4.6 ? "1" : "0";
       e.names.style.clipPath = `inset(0 0 0 ${((1 - np) * 100).toFixed(2)}%)`;
@@ -121,7 +122,7 @@ export default function Invitation() {
       const el = e[id];
       if (!el) return;
       const s = FADE_STEPS[id];
-      const p = ease((t - s.at) / 2.0);
+      const p = ease((t - s.at) / TEXT_REVEAL_DUR);
       el.style.opacity = t >= s.at ? '1' : '0';
       el.style.clipPath = `inset(0 0 0 ${((1 - p) * 100).toFixed(2)}%)`;
       el.style.transform = `translateY(${((1 - p) * s.dy).toFixed(2)}px) scale(${(1.03 - 0.03 * p).toFixed(4)})`;
