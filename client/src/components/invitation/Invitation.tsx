@@ -24,7 +24,7 @@ type FadeStep = { at: number; dur: number; dy: number };
 const FADE_STEPS = {
   basmala: { at: 3.9, dur: 1.0, dy: 10 },
   poem0: { at: 8.5, dur: 0.9, dy: 14 },
-  poem1: { at: 17.3, dur: 0.9, dy: 14 },
+  poem1: { at: 18.6, dur: 0.9, dy: 14 },
   attr: { at: 23.8, dur: 0.9, dy: 10 },
   closing: { at: 27.0, dur: 1.0, dy: 12 },
   dTitle: { at: 32.0, dur: 0.9, dy: 10 },
@@ -102,7 +102,7 @@ export default function Invitation() {
     }
 
     // poem block drifts down slightly as the couplet completes
-    if (e.poemWrap) e.poemWrap.style.transform = `translateY(${(6 * clamp01((t - 17.3) / 4)).toFixed(2)}px)`;
+    if (e.poemWrap) e.poemWrap.style.transform = `translateY(${(6 * clamp01((t - 18.6) / 4)).toFixed(2)}px)`;
 
     // fades
     (Object.keys(FADE_STEPS) as FadeStepId[]).forEach(id => {
@@ -114,6 +114,17 @@ export default function Invitation() {
       const ty = (1 - p) * s.dy;
       const sc = 1;
       el.style.transform = `translateY(${ty.toFixed(2)}px) scale(${sc.toFixed(4)})`;
+    });
+
+    // Reveal each poem line with the same right-to-left writing motion as the names.
+    (['poem0', 'poem1'] as const).forEach(id => {
+      const el = e[id];
+      if (!el) return;
+      const s = FADE_STEPS[id];
+      const p = ease((t - s.at) / 2.0);
+      el.style.opacity = t >= s.at ? '1' : '0';
+      el.style.clipPath = `inset(0 0 0 ${((1 - p) * 100).toFixed(2)}%)`;
+      el.style.transform = `translateY(${((1 - p) * s.dy).toFixed(2)}px) scale(${(1.03 - 0.03 * p).toFixed(4)})`;
     });
 
     // vertical divider lines grow from top
