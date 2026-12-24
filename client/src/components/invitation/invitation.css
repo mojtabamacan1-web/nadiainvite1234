@@ -88,7 +88,8 @@
 .inv-names {
   top: 300px;
   height: 140px;
-  font-size: 76px;
+  font-size: 72px;
+  line-height: 1.6;
   letter-spacing: 0;
   font-family: "IranNastaliq", "Noto Nastaliq Urdu", serif;
   font-weight: 400;
