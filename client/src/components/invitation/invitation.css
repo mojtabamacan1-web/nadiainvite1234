@@ -98,21 +98,21 @@
 .inv-poem {
   position: absolute;
   top: 540px;
-  right: 24px;
-  left: 24px;
+  right: 42px;
+  left: 42px;
   text-align: center;
   color: #161616;
   will-change: transform;
 }
 .inv-line {
-  height: 82px;
-  font-size: 38px;
-  line-height: 82px;
+  height: 78px;
+  font-size: 33px;
+  line-height: 78px;
   white-space: nowrap;
   opacity: 0;
 }
-.inv-line:nth-child(1) { text-align: left; padding-left: 18px; }
-.inv-line:nth-child(2) { text-align: right; padding-right: 18px; }
+.inv-line:nth-child(1) { text-align: left; padding-left: 6px; }
+.inv-line:nth-child(2) { text-align: right; padding-right: 6px; }
 .inv-attr {
   position: absolute;
   top: 706px;
